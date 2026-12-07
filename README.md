@@ -1,37 +1,55 @@
 # Lumo — Payments Platform
 
-A modern, multi-page website concept for **Lumo**, a fictional global payments infrastructure platform bringing mobile money, card payments, crypto and stablecoins, and bank transfers together through one unified integration.
+Lumo is a fictional payments infrastructure website concept created for a design and development portfolio.
 
-> **Portfolio concept:** Lumo is a fictional brand created for a design and development portfolio. It is not a licensed payment service. All statistics, pricing, customer names, country coverage, and compliance claims used in the concept are placeholders and must not be treated as verified real-world information.
+> **Concept disclaimer:** Lumo is not a licensed payment service. Pricing, network coverage, country lists, security and compliance statements, customer quotes, company facts and operational claims are illustrative placeholders. The checkout and contact forms are demonstrations only; no real payments are processed and no messages are sent.
 
 ## Website pages
 
-The planned website contains eight pages:
+- `index.html` — Home
+- `products.html` — Products
+- `mobile-money.html` — Mobile money
+- `pricing.html` — Pricing and interactive fee estimator
+- `developers.html` — Developer platform and API examples
+- `dashboard.html` — Dashboard overview
+- `checkout.html` — Interactive checkout demonstration
+- `about.html` — About, careers and contact form concept
 
-1. **Home** — Overview of the Lumo platform and its payment capabilities.
-2. **Products** — Payments API, checkout, payment links, invoicing, subscriptions, payouts, fraud tools, and reporting.
-3. **Payments** — Mobile money, card payments, crypto and stablecoins, and bank transfers.
-4. **Pricing** — Concept pricing and plan information.
-5. **Developers** — API-focused information and integration resources.
-6. **Dashboard** — A visual concept of the Lumo merchant dashboard.
-7. **Checkout** — An interactive checkout demonstration. No real payments are processed.
-8. **About** — The Lumo concept and its positioning.
+## Project structure
 
-## Technology
+```
+lumo-payments-platform/
+├── index.html
+├── products.html
+├── mobile-money.html
+├── pricing.html
+├── developers.html
+├── dashboard.html
+├── checkout.html
+├── about.html
+├── css/
+│   └── styles.css
+├── js/
+│   └── main.js
+├── images/
+│   ├── 3D website hero card concepts – 7 Dec 2026, 9.01 am_20261207_090144_0000.png
+│   └── 3D website hero card concepts – 7 Dec 2026, 9.02 am_20261207_090341_0000.png
+└── README.md
+```
 
-The implementation details and libraries will be documented here as the project is built.
+## Design direction
+
+- Centered hero typography over the black-card artwork.
+- Display typography uses Plus Jakarta Sans; body copy uses Manrope.
+- Cream and soft gray are the primary content-section backgrounds.
+- Dark glass navigation, lime accents and restrained motion support the premium fintech direction.
+- Mobile navigation opens below the header and closes on link selection, outside click or Escape.
+- Scroll reveals respect reduced-motion preferences.
 
 ## Local development
 
-Once the website files have been added, open `index.html` in a browser or run the project with your preferred local development server.
+Open `index.html` in a browser or serve the repository with a local static web server.
 
 ## GitHub Pages
 
-**Planned live URL:**  
 https://luckymazubahangoma-blip.github.io/lumo-payments-platform/
-
-The URL is reserved based on the repository name. The website will become available there after the site files (including the root `index.html`) are added and GitHub Pages is enabled for the repository.
-
-## Concept disclaimer
-
-Lumo is a demo concept created for a design and development portfolio. It is not a licensed payment service.
