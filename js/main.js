@@ -4,32 +4,33 @@
   const mobileMenu = window.matchMedia("(max-width: 720px)");
 
   if (menuButton && navigation) {
-    const positionMobileMenu = () => {
-      const rect = menuButton.getBoundingClientRect();
-      const width = Math.min(320, window.innerWidth - 32);
-      const right = Math.max(16, Math.min(window.innerWidth - rect.right, window.innerWidth - width - 16));
-      navigation.style.setProperty("--lumo-menu-top", `${Math.round(rect.bottom + 10)}px`);
-      navigation.style.setProperty("--lumo-menu-right", `${Math.round(right)}px`);
-    };
-    const closeMenu = () => {
+    const closeMenu = ({ restoreFocus = false } = {}) => {
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Open navigation");
       navigation.classList.remove("is-open");
+      if (restoreFocus) menuButton.focus();
     };
     const openMenu = () => {
-      if (mobileMenu.matches) positionMobileMenu();
       menuButton.setAttribute("aria-expanded", "true");
       menuButton.setAttribute("aria-label", "Close navigation");
       navigation.classList.add("is-open");
     };
-    menuButton.addEventListener("click", () => menuButton.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu());
-    navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-    document.addEventListener("click", (event) => {
-      if (menuButton.getAttribute("aria-expanded") === "true" && !navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    menuButton.addEventListener("click", () => {
+      menuButton.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu();
     });
-    window.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeMenu(); menuButton.focus(); } });
-    window.addEventListener("resize", () => { if (!mobileMenu.matches) closeMenu(); else if (menuButton.getAttribute("aria-expanded") === "true") positionMobileMenu(); });
-    window.addEventListener("scroll", () => { if (menuButton.getAttribute("aria-expanded") === "true") closeMenu(); }, { passive: true });
+    navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMenu()));
+    document.addEventListener("click", (event) => {
+      if (menuButton.getAttribute("aria-expanded") === "true" &&
+          !navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        closeMenu({ restoreFocus: true });
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (!mobileMenu.matches) closeMenu();
+    });
   }
 
   const year = document.getElementById("current-year");
